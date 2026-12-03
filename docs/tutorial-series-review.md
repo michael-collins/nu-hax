@@ -149,3 +149,25 @@ Projects: [You don't see that everyday objects](http://localhost:3000/projects/y
 - A few words speech to text dropped were restored from YouTube's captions.
 - PureRef 2.0.1 in the video; pureref.com now offers 2.1.3, and whether $0 is still offered on the download page isn't confirmed.
 - "Blender Hard-Surface Modeling Fundamentals" had the creator's hashtags (#b3d #tutorial) in its title; removed.
+
+## Rock sculpting (Austin Caskie's videos, with his permission)
+
+Exercise: [Sculpting a rock](http://localhost:3000/exercises/sculpting-a-rock) (new). Series: [Rock sculpting](http://localhost:3000/tutorials/rock-sculpting): Setting up a sculpting workspace in Blender; Sculpting the primary shapes. Published 2026-12-03, before these points were checked. Made 2026-12-02 from the playlist [Rock Sculpting](https://www.youtube.com/playlist?list=PLwJcY4yOWBtxtuWYlzasWIPvEktoRFpcE). All three pages name Austin Caskie as author; both parts are written up in full, with screenshots.
+
+- **The series is unfinished.** Part 2 ends with only the primary shapes done ("I'll pick this up again"); the page says so and promises no next part. The exercise asks for primary shapes only.
+- **No licence is set on the series or its parts**, as on the other series. Say which licence Austin agreed to if it should be shown.
+- Blender 5.0.1 on Windows in both videos; a Huion Kamvas Pro 24 pen display in Part 1. His webcam picture is in the corner of every screenshot, and one board photo shows his lamp and part of his room (Part 1, 19:30).
+- Part 1, Shift+F (52:45): he says it changes where the falloff starts; the screen's readout says "Strength: 0.743". The page reports both.
+- Part 1 (about 51:25): he says "inflate brush", the brush selected is Blob. The page's text names neither; the screenshot's alt text says Blob.
+- Part 1, the pen button (3:34): he says "the first one"; the driver highlights the lower side button.
+- Part 1, undo (43:51): he says "Command Z"; the key overlay shows Ctrl+Z, which the page uses.
+- Part 1, strength (54:43): "0.35, I think"; Blob showed 0.500 earlier. The page says "set it back where it was (0.35 in the video)".
+- Part 1, Scrape/Fill on W (47:52): his menu says "Change Shortcut" because W was already set; the page says "Assign Shortcut", as a fresh setup shows.
+- Part 1 leaves out: Box and Lasso Trim and face sets (1:15:37–1:17:12, asides he says he'll explain later), the Photoshop Levels details, and the Edit Mode Quick Favorites he starts at 40:34 without naming.
+- Part 2, the first remesh (2:35): the overlay shows Ctrl+R then Ctrl+T; the page follows the speech (R sets the size, Ctrl+R remeshes). Check whether Ctrl+T is part of it.
+- Part 2 (39:51): he says "drop down in resolution" but the mesh goes from about 1,650 to about 10,850 vertices; the page says "a little finer" and gives the counts.
+- Part 2, the crease brush (44:06): speech says "Ctrl-Shift-C"; the overlay shows Shift+C, then Ctrl held. The page says Shift+C, hold Ctrl to raise a ridge.
+- Part 2: "Ctrl+W raises" (44:29) comes from speech only; Move, Rotate and Scale on 1, 2 and 3 (7:35–8:57) are said, not shown step by step.
+- Part 2 leaves out: holding Tab for the pie menu at 11:46 (set up in Part 1), removing his old W shortcut (10:35), and drawing straight lines with Blender's Annotate (21:16, unclear).
+- Transcripts are speech to text. Names were corrected (PureRef, Huion, MatCap, Multires, remesh, Scrape/Fill and others); a few mishearings remain ("pay want or will", "Add as Attract", "help control" for "hold Ctrl").
+- The exercise is modelled on the DART 303 beginner exercises (CC BY 4.0, the same AI licences, the exercise rubric, you as author) but isn't linked to a course. Its numbers are choices to confirm: at least four photos, drawings on two of them, `LASTNAME-rock` file names. Its image is a crop of Part 2's last screenshot (55:10).
