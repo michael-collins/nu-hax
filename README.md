@@ -9,6 +9,7 @@ This repository holds the tooling and documentation. The HAXcms site, with the c
 | Path | What it does |
 |---|---|
 | `scripts/lib/hax-api.mjs` | Small client for the HAXcms v1 site and system APIs (login, items, content, outline) |
+| `scripts/deploy-oer.mjs` (`npm run deploy:oer`) | Publishes the read-only site to oer.dmd.psu.edu: builds it with `learning-materials/scripts/build-pages.mjs`, lists the pages it adds and takes off, and rsyncs it to `OER_DEPLOY_TARGET` (set in `.env.local`). A preview unless you add `-- --go`; uploads only into an empty folder or one it deployed to before |
 | `scripts/api-smoke-test.mjs` | Exercises the API end to end against a running site |
 | `scripts/seed-from-decap.mjs` | Imports a slice of learning-materials-decapcms content (markdown and MDC components) through the API |
 | `scripts/decap-types-to-json.mjs` | Converts Decap `cms/config.yml` collections into the site's content-type definitions |
