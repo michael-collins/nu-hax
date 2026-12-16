@@ -18,7 +18,7 @@ All of it lives in `learning-materials/custom/src`.
 ## Proposals
 
 ### 1. Pin HAX, upgrade on purpose
-- Pin the exact `@haxtheweb/haxcms-nodejs` version that serves the site (today 26.8.1), for example through a `package.json` dev dependency and an `npm run serve` script, instead of `npx` pulling the latest.
+- Pin the exact `@haxtheweb/haxcms-nodejs` version that serves the site, instead of `npx` pulling the latest. Done 2026-12-16, at 26.12.0: an exact dev dependency in both `package.json` files (nu-hax's, for `hax serve`, and the site's, which `npx` in the site folder then finds), and `HAX_VERSION` in the site's two workflows. Unpinned, HAX had moved the site from 26.8.1 to 26.12 unnoticed, which stopped `theme/theme.css` loading.
 - Upgrades become a deliberate branch ("bump HAX to x.y.z") that must pass the checks below before merging. A Renovate or Dependabot rule can open these branches automatically.
 
 ### 2. Contract tests: fail loudly and specifically

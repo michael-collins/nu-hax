@@ -3,7 +3,7 @@
 // blinking caret), drawn in the style of hairline (hairline.lucasmarkes.com):
 // thin grey strokes, white faces, one dark accent. Writes
 //   learning-materials/theme/building.svg and building-dark.svg, the empty
-//     plate, which theme/theme.css shows while the site's code loads, and
+//     plate, which custom/src/page-styles.js shows until the figure is drawn, and
 //   learning-materials/custom/src/loader/building-figure.generated.js, the
 //     figure's layers, which site-loader.js draws and animates in the page
 //     once it runs (timing: loader-core.js and loader-settings.js), and
@@ -153,7 +153,7 @@ const caretMark = `<ellipse class="caret" cx="${f(caret[0])}" cy="${f(caret[1])}
 const caretPiece = piece("caret", caretMark);
 
 // the faces are filled with the site's own background, so the figure reads
-// as lines on the page (theme.css paints the loading screen the same)
+// as lines on the page (page-styles.js paints the loading screen the same)
 const colours = {
   light: "--fill:#f7f8f8;--front:#85858f;--mid:#ababb4;--faint:#cfcfd6;--accent:#18181b",
   dark: "--fill:#17181c;--front:#8a8a94;--mid:#5c5c66;--faint:#3a3a42;--accent:#f4f4f5",
@@ -169,7 +169,7 @@ ${slab({ x: PAGE.x, y: PAGE.y, w: PAGE.w, d: PAGE.d, z: 6, h: 3, r: 4, top: "fro
 
 // as images, the empty plate the figure starts from, shown until the
 // site's code runs: one per colour scheme, since an image can't see the
-// page's (theme.css picks one)
+// page's (page-styles.js picks one)
 const file = (scheme) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A page about to be built">
 <style>
 svg{${colours[scheme]}}
@@ -212,11 +212,6 @@ out("custom/src/loader/building-figure.generated.js", module);
 const loader = new URL("../learning-materials/custom/src/loader/", import.meta.url);
 const { LOADER_SETTINGS } = await import(new URL("loader-settings.js", loader));
 const core = readFileSync(new URL("loader-core.js", loader), "utf8").replace(/^export /gm, "");
-// the figure's size for the first frame, before the site's code runs
-const themeCss = new URL("../learning-materials/theme/theme.css", import.meta.url);
-const sized = readFileSync(themeCss, "utf8").replace(/(--oer-figure-size: )\d+px(; \/\* LOADER_SETTINGS\.size \*\/)/, `$1${LOADER_SETTINGS.size}px$2`);
-writeFileSync(themeCss, sized);
-console.log(`theme/theme.css: figure ${LOADER_SETTINGS.size}px`);
 const tunerFile = new URL("../tools/loader-tuner.html", import.meta.url);
 let tuner = "";
 try {

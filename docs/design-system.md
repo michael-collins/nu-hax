@@ -15,9 +15,9 @@ Read this before adding a component, a dialog, a page type or a setting. When so
 
 ## Tokens
 
-Defined once in `tokens/shadcn-tokens.js`, as `light-dark()` pairs on `:root`. Light mode is light even on a dark system (`theme/theme.css` sets `color-scheme: only light` on `body:not(.dark-mode)`); dark mode is `body.dark-mode` (HAX's switch, remembered by `theme-choice.js`).
+Defined once in `tokens/shadcn-tokens.js`, as `light-dark()` pairs on `:root`. Light mode is light even on a dark system (`custom/src/page-styles.js` sets `color-scheme: only light` on `body:not(.dark-mode)`); dark mode is `body.dark-mode` (HAX's switch, remembered by `theme-choice.js`).
 
-Use the tokens, never raw colours. The exceptions are the loading screen (`theme/theme.css`, before any code runs), Reader mode's page colours (their own palettes in `custom-oer-docs-theme.js`), and colour swatches that show themselves.
+Use the tokens, never raw colours. The exceptions are the loading screen (`custom/src/page-styles.js`, in the published pages' head before any code runs), Reader mode's page colours (their own palettes in `custom-oer-docs-theme.js`), and colour swatches that show themselves.
 
 | Token | Use | Light | Dark |
 |---|---|---|---|
@@ -139,7 +139,7 @@ HAX's own components (its editor bar, tray, dialogs) get the same look from `edi
 - **Changing a page's structure while editing** (moving, adding an item, duplicating, removing, hiding, setting an attribute) goes through `editor/ops.js`: each change is one undo step and is said in the live region (`editor/announce.js`), and removing a section with something written in it (text, or a heading or image held in its attributes, its policy's `attrs`) asks first, offering to hide it instead. A hidden section carries `hidden-from-readers`, which `theme/theme.css` hides from everyone reading the page, and the course site's bar leaves out its link. Blocks ask for these with a composed `oer-edit-request` event rather than importing the editor. Messages name sections by their names ("Tools", "the hero") and other blocks as words in the sentence ("Undid: duplicated paragraph"), with `phraseOf()` in `editor/policy.js`. What's selected, how (typing or selected), where it is on screen and whether the page has unsaved changes is `editorState` (`editor/editor-state.js`); read it rather than following HAX's active block. Undo puts the caret back where it was (`editor/undo.js`); Undo of a change made through `ops.js` goes back to where the author was as they made it, and Redo to where it left them. Keys typed while a change is being made wait for it, and go where it leaves the caret.
 - **Keep `#contentcontainer` in the theme's DOM** in every view: HAXcms puts its site editor there, and saves stop working without it. A full-page view (the course site) is drawn inside it with the frame hidden by a host attribute, never as a separate template.
 - **Save through `saveOutline`** (`outline/outline-model.js`): it sends only what changed, keeps stored orders, and queues saves so two never overlap (HAXcms would undo the first).
-- **Don't break HAX's managed files** or its editor; theme-level CSS goes in `theme/theme.css`, which HAX loads before `index.html`'s own styles.
+- **Don't break HAX's managed files** or its editor; page-level CSS (rules for the document, outside any shadow root) goes in `custom/src/page-styles.js`: HAX 26.12 loads nothing from `theme/`, so the theme adds it when its code runs, and `scripts/build-pages.mjs` writes it into every published page's head. Never edit `index.html`, `build-haxcms.js` or anything else HAX writes.
 - **Test on a scratch copy** of the site for anything that saves (port 3101 with `HAXCMS_DISABLE_JWT_CHECKS`), never on the real content. Stop scratch servers by port.
 - **Build:** `cd custom && npx rollup -c`. The dev server reloads open pages when `custom/src` changes, so check nobody has unsaved work open.
 - **Generated files** (`*.generated.js`) come from nu-hax scripts; change the script, not the file.
